@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Amulya 💙</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#160410;font-family:'Dancing Script',cursive;overflow-x:hidden}
+.app{width:100%;max-width:480px;margin:0 auto;overflow:hidden}
+
+canvas#sc{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* SCREEN 1 */
+#s1wrap{background:#160410;position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px 36px}
+#s1{z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;width:100%}
+.big-title{font-size:30px;color:#f9c8d8;text-align:center;line-height:1.45;z-index:1}
+.env-wrap{cursor:pointer;background:none;border:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:18px;animation:flt 3s ease-in-out infinite;z-index:1}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.tap-hint{font-size:17px;color:#f9c0d4;animation:blk 2s ease-in-out infinite;font-family:'Dancing Script',cursive}
+@keyframes blk{0%,100%{opacity:0.4}50%{opacity:1}}
+
+/* SCREEN 2 */
+#s2{display:none;background:#fff8f2;width:100%;min-height:100vh}
+.letter-topbar{background:#1a0410;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.back-btn{background:rgba(255,255,255,0.07);border:1px solid rgba(240,150,180,0.3);border-radius:20px;color:#f9c8d8;font-size:13px;padding:7px 16px;cursor:pointer;font-family:sans-serif;display:flex;align-items:center;gap:4px}
+.letter-scroll{padding:24px 20px 40px;position:relative}
+.ruled{position:absolute;top:0;left:0;right:0;bottom:0;background-image:repeating-linear-gradient(transparent,transparent 27px,rgba(210,170,180,0.22) 27px,rgba(210,170,180,0.22) 28px);pointer-events:none}
+.stamp{position:absolute;top:20px;right:18px;width:46px;height:58px;border:2px dashed #d4a0b0;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff0f5}
+.ldate{font-size:12px;color:#9a6070;font-family:sans-serif;font-style:italic;margin-bottom:18px;position:relative;z-index:1}
+
+.msg{position:relative;z-index:1}
+.ltitle{font-size:24px;color:#4a1828;text-align:center;margin-bottom:4px}
+.emoji-row{text-align:center;font-size:20px;margin-bottom:18px;letter-spacing:4px}
+.lp{font-size:16px;color:#3a1820;line-height:1.95;margin-bottom:10px;font-family:'Dancing Script',cursive}
+.lp em{color:#8a2845;font-style:italic}
+.divr{text-align:center;color:#c08090;font-size:14px;letter-spacing:8px;margin:14px 0}
+.signoff{text-align:right;margin-top:20px;font-size:15px;color:#7a3040;line-height:1.9;font-family:'Dancing Script',cursive}
+.telugu{font-size:18px;color:#8a2040;font-weight:700}
+.phone-chip{display:inline-block;background:rgba(180,70,100,0.1);border:1px solid rgba(180,70,100,0.25);border-radius:20px;padding:3px 14px;font-size:13px;color:#8a2845;font-family:monospace}
+.hearts{text-align:center;font-size:17px;letter-spacing:10px;margin:14px 0;animation:blk 2.5s ease-in-out infinite}
+
+.photo-section{position:relative;z-index:1;margin-top:28px;border-top:1px dashed rgba(200,130,160,0.3);padding-top:20px}
+.photo-section-title{font-size:14px;color:#9a5060;text-align:center;margin-bottom:12px;font-family:sans-serif}
+.photo-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.photo-thumb{width:82px;height:82px;object-fit:cover;border-radius:10px;border:2px solid rgba(200,120,150,0.4)}
+.add-photo-label{width:82px;height:82px;border-radius:10px;border:1.5px dashed rgba(180,100,130,0.4);background:rgba(255,230,240,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#a06070;cursor:pointer;font-family:sans-serif;transition:all 0.2s}
+.add-photo-label:hover{background:rgba(255,200,220,0.5)}
+.add-photo-label i{font-size:24px;color:#c07090}
+#photo-input{display:none}
+
+.pw-zone{position:relative;z-index:1;margin-top:24px;padding-top:16px;border-top:1px dashed rgba(200,130,160,0.3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.pw-label{font-size:12px;color:rgba(150,80,100,0.7);font-family:sans-serif;letter-spacing:0.5px}
+.pw-row{display:flex;gap:8px;align-items:center}
+.pw-row input{background:rgba(255,240,245,0.8);border:1px solid rgba(200,120,150,0.35);border-radius:20px;padding:9px 16px;font-size:13px;color:#5a2030;outline:none;font-family:sans-serif;letter-spacing:3px;text-align:center;width:170px}
+.pw-row input::placeholder{letter-spacing:1px;color:rgba(160,80,100,0.4);font-size:12px}
+.pw-btn{background:rgba(210,70,110,0.15);border:1px solid rgba(210,70,110,0.3);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#b04060;font-size:18px;transition:all 0.2s;flex-shrink:0}
+.pw-btn:hover{background:rgba(210,70,110,0.35)}
+.pw-err{font-size:11px;color:#d04060;font-family:sans-serif;display:none}
+.pw-ok{font-size:11px;color:#60a060;font-family:sans-serif;display:none}
+.photo-count{font-size:11px;color:#b06070;font-family:sans-serif;text-align:center;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div id="s1wrap">
+    <canvas id="sc"></canvas>
+    <div id="s1">
+      <div class="big-title">A letter for you,<br>Amulya 💝</div>
+      <button class="env-wrap" onclick="openLetter()" aria-label="Open the letter">
+        <svg width="240" height="170" viewBox="0 0 240 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="28" width="234" height="138" rx="10" fill="#f48aaa"/>
+          <path d="M3 42 L120 108 L237 42" stroke="#e0708a" stroke-width="1.5" fill="none"/>
+          <path d="M3 42 L66 88 M237 42 L174 88" stroke="#cc607a" stroke-width="1" opacity="0.55"/>
+          <path d="M3 166 L66 110 M237 166 L174 110" stroke="#cc607a" stroke-width="1" opacity="0.45"/>
+          <circle cx="120" cy="108" r="22" fill="#d03068"/>
+          <text x="120" y="116" text-anchor="middle" font-size="20">💕</text>
+          <text x="82" y="20" text-anchor="middle" font-size="20">💌</text>
+        </svg>
+        <span class="tap-hint">✦ Tap to open the letter ✦</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="s2">
+    <div class="letter-topbar">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+    <div class="letter-scroll">
+      <div class="ruled"></div>
+      <div class="stamp">🌸</div>
+      <div class="ldate">June 5, 2026 · For Amulya 💙</div>
+
+      <div class="msg">
+        <div class="ltitle">Happy Birthday Amulya 🎂</div>
+        <div class="emoji-row">💙 ✨ 💔</div>
+
+        <p class="lp">I debated so much before texting you today...</p>
+        <p class="lp">But how do I stay silent on the birthday of the person who meant <em>everything</em> to me 😔</p>
+        <p class="lp">I still remember those 3-4 days on our trip... Just us. Just talking. Just laughing. I never felt that free with anyone in my life.</p>
+        <p class="lp"><em>Only you. Only those days. Only that feeling.</em> 🥺</p>
+
+        <div class="divr">✦ · ✦ · ✦</div>
+
+        <p class="lp">The earrings I gave you... That was the only thing I could give you. Small gift. But every single piece of my heart was wrapped in it 💙</p>
+        <p class="lp">You risked your own relationship just to talk to me... Just to make me happy. I never forget that Amulya. Never. Not even for a second 😔</p>
+
+        <div class="divr">✦ · ✦ · ✦</div>
+
+        <p class="lp"><em>But I spoiled everything with my own hands 💔</em></p>
+        <p class="lp">I spoiled our friendship by proposing you. If I never did that... At least I would still have you. Just as my best friend. Just YOU in my life. That one mistake kills me every single day 😔💔</p>
+        <p class="lp">I'm sorry Amulya. From the bottom of my heart. I'm really really sorry.</p>
+
+        <div class="divr">✦ · ✦ · ✦</div>
+
+        <p class="lp">It's been 3 years since we met... But I still remember your voice. Your smile. Even your angry face 🥺</p>
+        <p class="lp">Every single thing about you is still so clear in my mind... like it was yesterday 😔</p>
+        <p class="lp">I knew you had someone. I knew it was impossible. But I couldn't help it. You are the first person I loved this much. <em>Maybe the last too.</em></p>
+        <p class="lp">I don't think I can love anyone else the way I loved you 💔</p>
+
+        <div class="divr">✦ · ✦ · ✦</div>
+
+        <p class="lp">I just want you to be happy. Even if it hurts me every day. Your smile matters more than my pain 🥺</p>
+        <p class="lp">I won't disturb you anymore...</p>
+        <p class="lp">Maybe one day our paths will cross again. Maybe not. Whatever life brings... I accept it 🥺✨</p>
+
+        <div class="divr">✦ · ✦ · ✦</div>
+
+        <p class="lp">Until then... Take care of yourself. Eat well. Stay happy.</p>
+        <p class="lp">And know that somewhere out there... Someone will always always pray for you 💙</p>
+        <p class="lp">If you ever need me — anything, anytime, any situation —<br><em>I will be there. No matter what. No matter where.</em> 💙</p>
+        <p class="lp" style="margin-top:12px"><span class="phone-chip">📞 9247556447</span></p>
+
+        <div class="hearts">💙 💔 🌸</div>
+
+        <div class="signoff">
+          <div class="telugu">Bangaram ra nuvvuuu 🌸💔</div>
+          <div style="font-size:14px;color:#a06070;margin-top:6px">With all my heart, always 💙</div>
+        </div>
+      </div>
+
+      <div class="photo-section" id="photo-section">
+        <div class="photo-section-title" id="photo-section-title">📸 Our Memories</div>
+        <div class="photo-grid" id="photo-grid">
+          <div style="text-align:center;width:100%;font-size:13px;color:#c09090;font-family:sans-serif;padding:10px 0" id="no-photos-msg">Unlock below to add photos 🔒</div>
+        </div>
+        <div class="photo-count" id="photo-count" style="display:none"></div>
+      </div>
+
+      <div class="pw-zone" id="pw-zone">
+        <div class="pw-label">🔒 Unlock to add photos (up to 50)</div>
+        <div class="pw-row">
+          <input type="password" id="pw-input" placeholder="password..." maxlength="20"
+            onkeydown="if(event.key==='Enter')checkPw()"/>
+          <button class="pw-btn" onclick="checkPw()" aria-label="Unlock">➜</button>
+        </div>
+        <div class="pw-err" id="pw-err">Wrong password 💔</div>
+        <div class="pw-ok" id="pw-ok">Unlocked! Add your photos 🌸</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function stars(){
+    const wrap=document.getElementById('s1wrap');
+    const c=document.getElementById('sc');
+    if(!c||!wrap)return;
+    c.width=wrap.offsetWidth;
+    c.height=wrap.offsetHeight;
+    const ctx=c.getContext('2d');
+    ctx.clearRect(0,0,c.width,c.height);
+    for(let i=0;i<150;i++){
+      const x=Math.random()*c.width,y=Math.random()*c.height;
+      const r=Math.random()*1.5+0.3,a=Math.random()*0.7+0.3;
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,215,230,'+a+')';ctx.fill();
+    }
+  }
+  setTimeout(stars,80);
+  window.addEventListener('resize',stars);
+
+  window.openLetter=function(){
+    document.getElementById('s1wrap').style.display='none';
+    document.getElementById('s2').style.display='block';
+    window.scrollTo(0,0);
+  };
+
+  window.goBack=function(){
+    document.getElementById('s2').style.display='none';
+    document.getElementById('s1wrap').style.display='flex';
+    window.scrollTo(0,0);
+  };
+
+  let photoCount=0;
+  const MAX=50;
+
+  window.checkPw=function(){
+    const v=document.getElementById('pw-input').value.trim().toLowerCase();
+    const err=document.getElementById('pw-err');
+    const ok=document.getElementById('pw-ok');
+    if(v==='amulya'){
+      err.style.display='none';
+      ok.style.display='block';
+      document.getElementById('pw-zone').style.opacity='0.5';
+      document.getElementById('pw-zone').style.pointerEvents='none';
+      document.getElementById('no-photos-msg').style.display='none';
+      addPhotoBtn();
+    } else {
+      err.style.display='block';
+      ok.style.display='none';
+      document.getElementById('pw-input').value='';
+    }
+  };
+
+  function addPhotoBtn(){
+    const grid=document.getElementById('photo-grid');
+    if(grid.querySelector('label'))return;
+    const lbl=document.createElement('label');
+    lbl.className='add-photo-label';
+    lbl.htmlFor='photo-input-el';
+    lbl.innerHTML='<i class="ti ti-camera-plus"></i><span>Add photo</span>';
+    const inp=document.createElement('input');
+    inp.type='file';inp.id='photo-input-el';inp.accept='image/*';inp.multiple=true;inp.style.display='none';
+    inp.onchange=function(){handlePhotos(this)};
+    grid.appendChild(lbl);
+    grid.appendChild(inp);
+  }
+
+  window.handlePhotos=function(input){
+    const grid=document.getElementById('photo-grid');
+    const lbl=grid.querySelector('label');
+    Array.from(input.files).forEach(function(file){
+      if(photoCount>=MAX)return;
+      const r=new FileReader();
+      r.onload=function(e){
+        const img=document.createElement('img');
+        img.src=e.target.result;
+        img.className='photo-thumb';
+        img.alt='Memory';
+        grid.insertBefore(img,lbl);
+        photoCount++;
+        const el=document.getElementById('photo-count');
+        el.style.display='block';
+        el.textContent=photoCount+'/'+MAX+' photos added';
+        document.getElementById('photo-section-title').textContent='📸 Our Memories ('+photoCount+'/'+MAX+')';
+        if(photoCount>=MAX)lbl.style.display='none';
+      };
+      r.readAsDataURL(file);
+    });
+    input.value='';
+  };
+})();
+</script>
+</body>
+</html>
